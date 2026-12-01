@@ -1,0 +1,64 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function memberPath(bid, uid) {
+      return /databases/$(database)/documents/businesses/$(bid)/members/$(uid);
+    }
+    function isMember(bid) {
+      return signedIn() && exists(memberPath(bid, request.auth.uid));
+    }
+    function isOwner(bid) {
+      return isMember(bid) && get(memberPath(bid, request.auth.uid)).data.role == 'owner';
+    }
+
+    // Staff can only read their own invitation. Owners manage invitations.
+    match /invites/{email} {
+      allow get: if signedIn() && request.auth.token.email != null
+                 && request.auth.token.email.lower() == email;
+      allow list: if false;
+      allow create: if signedIn() && request.resource.data.bid is string
+                    && isOwner(request.resource.data.bid)
+                    && request.resource.data.role == 'staff';
+      allow update: if signedIn() && resource.data.bid is string
+                    && isOwner(resource.data.bid)
+                    && request.resource.data.bid == resource.data.bid
+                    && request.resource.data.role == 'staff';
+      allow delete: if signedIn() && resource.data.bid is string
+                    && isOwner(resource.data.bid);
+    }
+
+    match /businesses/{bid}/members/{memberUid} {
+      allow get: if signedIn() && (request.auth.uid == memberUid || isOwner(bid));
+      allow list: if isOwner(bid);
+      // First account creates its own owner record; invited staff may create their own membership.
+      allow create: if signedIn() && (
+        (request.auth.uid == bid && memberUid == bid
+          && request.resource.data.role == 'owner')
+        || (request.auth.uid == memberUid
+          && request.resource.data.role == 'staff'
+          && exists(/databases/$(database)/documents/invites/$(request.auth.token.email.lower()))
+          && get(/databases/$(database)/documents/invites/$(request.auth.token.email.lower())).data.bid == bid)
+        || isOwner(bid)
+      );
+      allow update, delete: if isOwner(bid);
+    }
+
+    match /businesses/{bid}/inv_list/{email} {
+      allow read, write: if isOwner(bid);
+    }
+
+    // Current app stores each collection as serialized JSON documents.
+    // Membership is enforced here; see README for the staff-write limitation.
+    match /businesses/{bid}/{collection}/{docId} {
+      allow read, write: if isMember(bid)
+        && collection in ['v30_customers', 'v30_months', 'v30_meta', 'v30_suppliers', 'v30_moves'];
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
