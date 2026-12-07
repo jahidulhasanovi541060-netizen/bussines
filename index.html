@@ -118,15 +118,10 @@ body{background:#f4f6fa}
 .syncChip.err{background:#fff;color:#b91c1c;border-radius:8px;padding:1px 7px;display:inline-block}
 
 /* ===== v4.2 premium ===== */
-:root{--motif:none}
 body{background:linear-gradient(180deg,#f3f5f9,#eef1f7)}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--tp);opacity:.075;-webkit-mask:var(--motif) 0 0/150px repeat;mask:var(--motif) 0 0/150px repeat}
-html[data-motif=none] body::before,html[data-motif=none] .top::after,html[data-motif=none] .profitHero::after{display:none}
 .top{position:relative;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--t2) 70%,#000) -20%,var(--t2) 45%,var(--t1) 130%)}
-.top::after{content:"";position:absolute;inset:0;pointer-events:none;background:#fff;opacity:.14;-webkit-mask:var(--motif) 100% 0/120px repeat;mask:var(--motif) 100% 0/120px repeat}
 .topline{position:relative;z-index:1}
 .profitHero{position:relative;overflow:hidden;color:#fff!important;background:linear-gradient(135deg,color-mix(in srgb,var(--t2) 62%,#000),var(--t2))!important;border:0!important;box-shadow:0 18px 38px color-mix(in srgb,var(--t2) 38%,transparent)!important}
-.profitHero::after{content:"";position:absolute;inset:0;pointer-events:none;background:#fff;opacity:.10;-webkit-mask:var(--motif) 100% 0/110px repeat;mask:var(--motif) 100% 0/110px repeat}
 .profitHero>*{position:relative;z-index:1}
 .profitHero .muted,.profitHero small{color:rgba(255,255,255,.82)!important}
 .profitHero .profitAmount{color:#fff!important}
@@ -194,6 +189,54 @@ input[id$="Calc"]::placeholder{color:#64748b;font-size:15px;font-weight:500}
 #authBox .btn:not(.secondary):not(.gray){background:linear-gradient(135deg,var(--ta),color-mix(in srgb,var(--ta) 65%,#fff));color:#1b1b1b;box-shadow:0 8px 18px rgba(0,0,0,.25)}
 #authBox .btn.secondary,#authBox .btn.gray{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)}
 #authMsg{color:#fecaca!important}
+
+/* ===== DEMO: light themes ===== */
+:root,html[data-theme=banana]{--tp:#f6c945;--h1:#fff6c8;--h2:#ffe9a3;--ink:#4a3b00;--btnink:#4a3b00;--ta:#3f9b6b;--tsoft:#fff8dc;--tsoft2:#fff1b8;--tink:#6b5400;--tink2:#6b5400;--t1:#ffe9a3;--t2:#f6c945}
+html[data-theme=mint]{--tp:#5fcf9f;--h1:#e6faf1;--h2:#bdeedb;--ink:#0b3d2b;--btnink:#0b3d2b;--ta:#e0a526;--tsoft:#e9faf2;--tsoft2:#d3f3e4;--tink:#0f5a3f;--tink2:#0f5a3f;--t1:#bdeedb;--t2:#5fcf9f}
+html[data-theme=sky]{--tp:#6db3f2;--h1:#eaf5ff;--h2:#bddcff;--ink:#123e72;--btnink:#0e3563;--ta:#e0a526;--tsoft:#eaf4ff;--tsoft2:#d6e9fd;--tink:#1a4f8f;--tink2:#1a4f8f;--t1:#bddcff;--t2:#6db3f2}
+html[data-theme=lavender]{--tp:#a78bfa;--h1:#f4efff;--h2:#d9ccff;--ink:#3f2a85;--btnink:#2e1f66;--ta:#e0a526;--tsoft:#f3eeff;--tsoft2:#e6dcff;--tink:#4c35a0;--tink2:#4c35a0;--t1:#d9ccff;--t2:#a78bfa}
+html[data-theme=blush]{--tp:#f48fb1;--h1:#fff0f4;--h2:#ffcfda;--ink:#7a2340;--btnink:#661a34;--ta:#e0a526;--tsoft:#fff0f4;--tsoft2:#ffdce5;--tink:#8f2d4d;--tink2:#8f2d4d;--t1:#ffcfda;--t2:#f48fb1}
+body{background:linear-gradient(180deg,#fbfcfe,#f3f5fa)}
+.top{background:linear-gradient(135deg,var(--h1),var(--h2))!important;color:var(--ink);box-shadow:0 10px 26px color-mix(in srgb,var(--tp) 28%,transparent),inset 0 -3px 0 var(--tp)!important}
+.top .brand,.top .date,.syncChip{color:var(--ink)!important;opacity:1}
+.iconbtn{background:rgba(255,255,255,.72)!important;border:1px solid rgba(0,0,0,.06)!important}
+.iconbtn svg{stroke:var(--ink)!important}#langBtn{color:var(--ink)!important}
+.profitHero{background:linear-gradient(135deg,#fff,var(--h2))!important;color:var(--ink)!important;border:1px solid color-mix(in srgb,var(--tp) 45%,#fff)!important;box-shadow:0 14px 34px color-mix(in srgb,var(--tp) 25%,transparent)!important}
+.profitHero .muted,.profitHero small{color:color-mix(in srgb,var(--ink) 70%,#fff)!important}
+.profitHero .profitAmount{color:var(--ink)!important}
+.profitHero .badge{background:rgba(255,255,255,.8)!important;color:var(--tink)!important;border:1px solid color-mix(in srgb,var(--tp) 40%,#fff)!important}
+.profitHero .pm{background:rgba(255,255,255,.75)!important;border:1px solid color-mix(in srgb,var(--tp) 35%,#fff)!important}
+.profitHero .pm b{color:var(--ink)!important}
+.cards .stat::before{background:var(--tp)!important}
+.sectionTitle h2::before{background:var(--tp)!important}
+.btn{background:linear-gradient(135deg,var(--tp),color-mix(in srgb,var(--tp) 78%,#fff))!important;color:var(--btnink)!important;box-shadow:0 6px 14px color-mix(in srgb,var(--tp) 30%,transparent)!important}
+.btn.secondary{background:var(--tsoft2)!important;color:var(--tink)!important;box-shadow:none!important}
+.btn.gray{background:#f3f5f9!important;color:#334155!important;box-shadow:none!important}
+.btn.amber{background:var(--tsoft)!important;color:var(--tink)!important;box-shadow:none!important;border:1px solid color-mix(in srgb,var(--tp) 30%,#fff)!important}
+.btn.danger{background:#fdeeee!important;color:#b4474c!important;box-shadow:none!important}
+.bottom button.active{color:var(--tink)!important}
+.bottom button.active .ico{background:var(--tp)!important;color:var(--btnink)!important;box-shadow:0 8px 16px color-mix(in srgb,var(--tp) 35%,transparent)!important}
+.sheet h2{color:var(--ink)}.sheet h2::after{background:var(--tp)}
+.voiceBtn{background:#fff!important;color:var(--tink)!important;border:1px solid color-mix(in srgb,var(--tp) 50%,#fff)!important}
+input[id$="Calc"]{background:#fff!important;color:var(--ink)!important;border:2px solid color-mix(in srgb,var(--tp) 55%,#fff)!important;border-radius:16px!important}
+input[id$="Calc"]::placeholder{color:#9aa5b8}
+.q-cash .qi{background:#e3f6ea;color:#2f855a}.q-credit .qi{background:#fff3d1;color:#b7791f}.q-exp .qi{background:#ffe3e3;color:#c05656}.q-col .qi{background:#e1eeff;color:#3b73c4}
+/* ===== DEMO: hamburger drawer ===== */
+.bottom{grid-template-columns:repeat(4,1fr)!important}.bottom button[data-page=more]{display:none!important}
+#more .grid2>.card:nth-child(n+3){display:none}
+#drawer{position:fixed;inset:0;z-index:150;display:none}#drawer.open{display:block}
+#drawer .scrim{position:absolute;inset:0;background:rgba(20,30,50,.38);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+#drawer .panel{position:absolute;top:0;right:0;bottom:0;width:min(86vw,350px);background:#fff;border-radius:28px 0 0 28px;box-shadow:-14px 0 44px rgba(20,30,50,.2);overflow:auto;padding:16px 14px 30px}
+#drawer .ph{display:flex;align-items:center;gap:10px;padding:4px 4px 10px;border-bottom:1px solid #eef1f6}
+#drawer .ph img{width:40px;height:40px;border-radius:12px;background:var(--h2);padding:3px}
+#drawer .ph b{font-size:15px;color:var(--ink);line-height:1.25;flex:1}
+#drawer .ph button{border:0;background:#f1f4f9;width:36px;height:36px;border-radius:12px;font-size:16px;color:#475569}
+#drawer .grp{font-size:11px;font-weight:800;letter-spacing:.7px;color:#8a94a6;margin:16px 8px 4px}
+#drawer .it{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;padding:9px 8px;border-radius:14px;font:inherit;font-weight:700;font-size:14.5px;color:#1f2a3d;text-align:left}
+#drawer .it:active{background:var(--tsoft)}
+#drawer .it .ic{width:38px;height:38px;border-radius:12px;background:var(--tsoft2);display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+#drawer .it .ch{margin-left:auto;color:#b6bfce;font-weight:400}
+#drawer .it.dg{color:#b4474c}#drawer .it.dg .ic{background:#fdeeee}
 </style>
 </head>
 <body>
@@ -1260,7 +1303,7 @@ var D={
 "রিপোর্টের ভাষা":"Report language",
 "সব কাস্টমার":"All customers",
 "বাংলা":"Bangla",
-"PDF বানান":"Create PDF","সিঙ্ক সমস্যা":"Sync problem","ব্যাকগ্রাউন্ড ছবি":"Background picture","কলা সোনালি":"Banana Gold","রয়্যাল নেভি":"Royal Navy","এমারেল্ড":"Emerald","চারকোল":"Charcoal","ওয়াইন":"Wine","কলা":"Banana","ফল":"Fruit","বাজার":"Market","কিছু নয়":"None","স্ন্যাপশট":"Snapshot","আগের ৭ দিনের স্ন্যাপশট":"Last 7 days snapshots","প্রতিদিনের শেষ অবস্থা ফোনে নিজে থেকে জমা থাকে (শেষ ৭ দিন)":"The last state of each day is kept automatically on this phone (last 7 days)","এখনো কোনো স্ন্যাপশট নেই":"No snapshots yet","এই দিনের হিসাব ফিরিয়ে আনবেন? বর্তমান হিসাব বদলে যাবে":"Restore this day's records? Current records will be replaced","ফিরিয়ে আনুন":"Restore","স্ন্যাপশট ফিরিয়ে আনা হয়েছে":"Snapshot restored","রিস্টোরের আগের অবস্থা":"State before restore","কাস্টমার":"Customer","ভয়েসে লিখুন":"Voice Entry","ভয়েসে লেখা":"Voice Entry","কাস্টমারের নাম, টাকা আর বাকি / আদায় / খরচ / নগদ বিক্রি বলুন":"Say the customer name, amount and due / collection / expense / cash sale","মাইক চাপুন ও বলুন":"Tap the mic and speak","শুনছি... বলুন":"Listening... speak now","আবার বলুন":"Speak again","বুঝে নিন":"Understand","বুঝতে পারিনি":"Could not understand","যাচাই করে সেভ করুন":"Check and save","ভয়েসের জন্য ইন্টারনেট লাগে":"Voice needs internet","এই ব্রাউজারে ভয়েস চলে না (Chrome ব্যবহার করুন), তবে নিচে লিখে বুঝে নিতে পারেন":"Voice is not supported in this browser (use Chrome), but you can type below and tap Understand","এই ব্রাউজারে ভয়েস চলে না (Chrome ব্যবহার করুন)":"Voice is not supported in this browser (use Chrome)","মাইক্রোফোনের অনুমতি দিন":"Allow microphone access","ঐচ্ছিক":"optional","রিপোর্ট পাঠান":"Send report","আজকের সারসংক্ষেপ পাঠান":"Send today's summary","বাকির তালিকা পাঠান":"Send due list","আজকের সারসংক্ষেপ":"Today's summary","সেরা ও ঝুঁকিপূর্ণ কাস্টমার":"Best & Risky Customers","সবচেয়ে বেশি কেনেন":"Top buyers","সময়মতো টাকা দেন":"Pay on time","ঝুঁকিপূর্ণ / সতর্ক":"Risky / Caution","বাকিতে কিনেছেন":"Bought on credit","দিয়েছেন":"Paid","ঝুঁকি":"Risk","সতর্ক":"Caution","ভালো":"Good","দিন পুরোনো":"days old","এখনো যথেষ্ট তথ্য নেই":"Not enough data yet","দেখুন":"View","পুরো":"whole","গড় দরের":"avg-rate","থিম বদলান":"Change theme","থিম":"Theme","অ্যাপের রং বাছুন":"Choose the app colour","কমলা":"Orange","সবুজ":"Green","নীল":"Blue","বেগুনি":"Purple","গোলাপি":"Rose","এ আপনার বাকি":" — your due is","সাপ্লায়ার":"Supplier","তবুও":"anyway","বিন খালি":"Bin empty","এ ব্যাকআপ হয়েছে":"backup done","এ ব্যাকআপ যায়নি":"backup failed","এ ব্যাকআপ যাবে":"","এ রাখতে পারবেন":"you can keep it","জানুয়ারী":"January","জানুয়ারি":"January","ফেব্রুয়ারী":"February","ফেব্রুয়ারি":"February","মার্চ":"March","এপ্রিল":"April","মে":"May","জুন":"June","জুলাই":"July","আগস্ট":"August","সেপ্টেম্বর":"September","অক্টোবর":"October","নভেম্বর":"November","ডিসেম্বর":"December"
+"PDF বানান":"Create PDF","ক্রিম হলুদ":"Cream Yellow","পুদিনা":"Mint","আকাশি":"Sky","ল্যাভেন্ডার":"Lavender","দৈনিক কাজ":"Daily tasks","ব্যবসা":"Business","ডেটা ও ব্যাকআপ":"Data & Backup","ক্রয়-খরচ তালিকা ও এডিট":"Purchase & expense list / edit","ক্রয়-খরচ ও ক্যাশবুক":"Purchases, Expenses & Cashbook","ব্যাকআপ ডাউনলোড":"Download backup","থিম (রং)":"Theme (colour)","ডার্ক / লাইট":"Dark / Light","হিসাব করে খরচের পরিমাণ বসান":"Calculate and enter the expense amount","পরিমাণ বসানো হয়েছে":"Amount filled in","অ্যাপ":"App","সিঙ্ক সমস্যা":"Sync problem","কলা সোনালি":"Banana Gold","রয়্যাল নেভি":"Royal Navy","এমারেল্ড":"Emerald","চারকোল":"Charcoal","ওয়াইন":"Wine","স্ন্যাপশট":"Snapshot","আগের ৭ দিনের স্ন্যাপশট":"Last 7 days snapshots","প্রতিদিনের শেষ অবস্থা ফোনে নিজে থেকে জমা থাকে (শেষ ৭ দিন)":"The last state of each day is kept automatically on this phone (last 7 days)","এখনো কোনো স্ন্যাপশট নেই":"No snapshots yet","এই দিনের হিসাব ফিরিয়ে আনবেন? বর্তমান হিসাব বদলে যাবে":"Restore this day's records? Current records will be replaced","ফিরিয়ে আনুন":"Restore","স্ন্যাপশট ফিরিয়ে আনা হয়েছে":"Snapshot restored","রিস্টোরের আগের অবস্থা":"State before restore","কাস্টমার":"Customer","ভয়েসে লিখুন":"Voice Entry","ভয়েসে লেখা":"Voice Entry","কাস্টমারের নাম, টাকা আর বাকি / আদায় / খরচ / নগদ বিক্রি বলুন":"Say the customer name, amount and due / collection / expense / cash sale","মাইক চাপুন ও বলুন":"Tap the mic and speak","শুনছি... বলুন":"Listening... speak now","আবার বলুন":"Speak again","বুঝে নিন":"Understand","বুঝতে পারিনি":"Could not understand","যাচাই করে সেভ করুন":"Check and save","ভয়েসের জন্য ইন্টারনেট লাগে":"Voice needs internet","এই ব্রাউজারে ভয়েস চলে না (Chrome ব্যবহার করুন), তবে নিচে লিখে বুঝে নিতে পারেন":"Voice is not supported in this browser (use Chrome), but you can type below and tap Understand","এই ব্রাউজারে ভয়েস চলে না (Chrome ব্যবহার করুন)":"Voice is not supported in this browser (use Chrome)","মাইক্রোফোনের অনুমতি দিন":"Allow microphone access","ঐচ্ছিক":"optional","রিপোর্ট পাঠান":"Send report","আজকের সারসংক্ষেপ পাঠান":"Send today's summary","বাকির তালিকা পাঠান":"Send due list","আজকের সারসংক্ষেপ":"Today's summary","সেরা ও ঝুঁকিপূর্ণ কাস্টমার":"Best & Risky Customers","সবচেয়ে বেশি কেনেন":"Top buyers","সময়মতো টাকা দেন":"Pay on time","ঝুঁকিপূর্ণ / সতর্ক":"Risky / Caution","বাকিতে কিনেছেন":"Bought on credit","দিয়েছেন":"Paid","ঝুঁকি":"Risk","সতর্ক":"Caution","ভালো":"Good","দিন পুরোনো":"days old","এখনো যথেষ্ট তথ্য নেই":"Not enough data yet","দেখুন":"View","পুরো":"whole","গড় দরের":"avg-rate","থিম বদলান":"Change theme","থিম":"Theme","অ্যাপের রং বাছুন":"Choose the app colour","কমলা":"Orange","সবুজ":"Green","নীল":"Blue","বেগুনি":"Purple","গোলাপি":"Rose","এ আপনার বাকি":" — your due is","সাপ্লায়ার":"Supplier","তবুও":"anyway","বিন খালি":"Bin empty","এ ব্যাকআপ হয়েছে":"backup done","এ ব্যাকআপ যায়নি":"backup failed","এ ব্যাকআপ যাবে":"","এ রাখতে পারবেন":"you can keep it","জানুয়ারী":"January","জানুয়ারি":"January","ফেব্রুয়ারী":"February","ফেব্রুয়ারি":"February","মার্চ":"March","এপ্রিল":"April","মে":"May","জুন":"June","জুলাই":"July","আগস্ট":"August","সেপ্টেম্বর":"September","অক্টোবর":"October","নভেম্বর":"November","ডিসেম্বর":"December"
 };
 var BD='\u0980-\u09E5\u09F0\u09F1\u09F4-\u09FF';
 var keys=Object.keys(D).sort(function(a,b){return b.length-a.length}),RX=null,BL=new RegExp('['+BD+']');
@@ -1341,8 +1384,8 @@ gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1
 palette:'<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.5-1.9-.3-1 .4-2.1 1.5-2.1H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>'
 };
 function svg(n){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>'}
-var TH=[['gold','#1f7a4d','#0f4d33','কলা সোনালি'],['navy','#2c4f9e','#0e2a5e','রয়্যাল নেভি'],['emerald','#0f9b76','#064e3b','এমারেল্ড'],['charcoal','#4b5563','#111827','চারকোল'],['wine','#a3264a','#5b1229','ওয়াইন']];
-var cur='gold';try{cur=localStorage.getItem('amar_theme')||'gold'}catch(e){}if(!TH.some(function(a){return a[0]===cur}))cur='gold';
+var TH=[['banana','#ffe9a3','#f6c945','ক্রিম হলুদ'],['mint','#bdeedb','#5fcf9f','পুদিনা'],['sky','#bddcff','#6db3f2','আকাশি'],['lavender','#d9ccff','#a78bfa','ল্যাভেন্ডার'],['blush','#ffcfda','#f48fb1','গোলাপি']];
+var cur='banana';try{cur=localStorage.getItem('amar_theme')||'banana'}catch(e){}if(!TH.some(function(a){return a[0]===cur}))cur='banana';
 function themeHTML(){return '<div class="swatches">'+TH.map(function(t){return '<button data-t="'+t[0]+'" class="'+(t[0]===cur?'on':'')+'" onclick="setTheme(\''+t[0]+'\')"><i style="background:linear-gradient(135deg,'+t[1]+','+t[2]+')">'+(t[0]===cur?'✓':'')+'</i><span>'+t[3]+'</span></button>'}).join('')+'</div>'}
 window.setTheme=function(t){cur=t;document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('amar_theme',t)}catch(e){}
  var m=document.querySelector('meta[name=theme-color]'),x=TH.filter(function(a){return a[0]===t})[0];if(m&&x)m.content=x[2];
@@ -1469,22 +1512,34 @@ window.__boot=function(n){n=n||0;if(window.__bootP)return window.__bootP;
 var _cp=window.cloudPush;window.cloudPush=async function(full){if(!fUser)return;if(!BID){await window.__boot();if(!BID)return}return _cp(full)};
 var _cl=window.cloudPull;window.cloudPull=async function(m){if(!fUser)return;if(!BID){await window.__boot();if(!BID)return}return _cl(m)};
 
-// ---- background picture of the user's own trade ----
-var SV={
-banana:'<g fill="none" stroke="#000" stroke-width="7" stroke-linecap="round"><path d="M30 12C14 18 8 36 16 46"/><path d="M30 12C22 20 20 36 28 46"/><path d="M30 12C30 22 34 36 40 44"/></g><rect x="26" y="2" width="8" height="11" rx="3"/>',
-fruit:'<circle cx="24" cy="30" r="15"/><path d="M24 15C24 9 28 5 33 4" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/><path d="M33 8C39 6 43 9 44 13C39 15 34 13 33 8Z"/>',
-market:'<path d="M8 18h34l-3 28H11z"/><path d="M17 18c0-8 4-12 8-12s8 4 8 12" fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round"/>'};
-var ML=[['banana','কলা'],['fruit','ফল'],['market','বাজার'],['none','কিছু নয়']];
-function tile(k){var a=SV[k];return '<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 170 170"><g transform="translate(12 14) scale(1.2)">'+a+'</g><g transform="translate(104 98) rotate(26 24 24)">'+a+'</g></svg>'}
-var cur='banana';try{cur=localStorage.getItem('amar_motif')||'banana'}catch(e){}
-function apply(k){cur=k;var h=document.documentElement;h.setAttribute('data-motif',k);
- h.style.setProperty('--motif',k==='none'||!SV[k]?'none':'url("data:image/svg+xml,'+encodeURIComponent(tile(k))+'")');
- document.querySelectorAll('.chips button[data-m]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-m')===k)})}
-window.setMotif=function(k){try{localStorage.setItem('amar_motif',k)}catch(e){}apply(k)};
-function chipsHTML(){return '<div class="muted" style="margin-top:14px">🖼️ ব্যাকগ্রাউন্ড ছবি</div><div class="chips">'+ML.map(function(m){return '<button data-m="'+m[0]+'" class="'+(m[0]===cur?'on':'')+'" onclick="setMotif(\''+m[0]+'\')">'+m[1]+'</button>'}).join('')+'</div>'}
-var _ot=window.openTheme;window.openTheme=function(){_ot();try{var s=document.getElementById('sheet');if(s)s.insertAdjacentHTML('beforeend',chipsHTML())}catch(e){}};
-try{var sw=document.querySelector('#settingsModal .swatches');if(sw)sw.insertAdjacentHTML('afterend',chipsHTML())}catch(e){}
-apply(cur);
+})();
+
+</script>
+<script>
+
+(function(){
+var $=function(i){return document.getElementById(i)};
+// ---- hamburger drawer ----
+var G=[['দৈনিক কাজ',[['📥','ক্রয় যোগ',"openPurchase()"],['🧾','খরচ যোগ',"openExpense()"],['📒','ক্রয়-খরচ তালিকা ও এডিট',"go('more')"],['🎤','ভয়েসে লিখুন',"openVoice()"]]],
+['ব্যবসা',[['🔒','দিন শেষ',"openClose()"],['🏭','সাপ্লায়ার',"openSuppliers()"],['📦','স্টক',"openStock()"],['🏦','মালিকের জমা/তোলা',"openOwner()"],['👥','কর্মচারী',"openStaff()"]]],
+['ডেটা ও ব্যাকআপ',[['🕒','ইতিহাস',"openAudit()"],['🗑️','বিন',"openTrash()"],['⬇️','ব্যাকআপ ডাউনলোড',"backup()"],['☁️','Google Drive',"openDrive()"],['↩️','রিস্টোর',"document.getElementById('restoreFile').click()"]]],
+['অ্যাপ',[['🎨','থিম (রং)',"openTheme()"],['🌙','ডার্ক / লাইট',"toggleDark()"],['⚙️','সেটিংস',"openModal('settingsModal')"],['⚠️','সব ডাটা মুছুন',"resetData()",1]]]];
+var h='<div class="scrim" onclick="closeDrawer()"></div><div class="panel"><div class="ph"><img src="icon-192.png" alt=""><b>আমার ব্যবসা আমার হিসাব</b><button onclick="closeDrawer()">✕</button></div>';
+G.forEach(function(g){h+='<div class="grp">'+g[0]+'</div>';g[1].forEach(function(x){h+='<button class="it'+(x[3]?' dg':'')+'" onclick="closeDrawer();'+x[2]+'"><span class="ic">'+x[0]+'</span><span>'+x[1]+'</span><span class="ch">›</span></button>'})});
+var d=document.createElement('div');d.id='drawer';d.innerHTML=h+'</div>';document.body.appendChild(d);
+window.openDrawer=function(){d.classList.add('open')};window.closeDrawer=function(){d.classList.remove('open')};
+var wrap=document.querySelector('#langBtn').parentNode,gb=wrap.querySelector('button:last-child');
+gb.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';gb.onclick=window.openDrawer;gb.setAttribute('aria-label','menu');
+var mh=document.querySelector('#more .sectionTitle h2');if(mh)mh.textContent='ক্রয়-খরচ ও ক্যাশবুক';
+// ---- calculator in expense form ----
+function pad(){var r=function(a){return '<div class="row" style="margin-top:7px">'+a.join('')+'</div>'},b=function(c,k,t){return '<button class="btn '+c+' fit" onclick="expCalcKey(\''+k+'\')">'+(t||k)+'</button>'};
+ return r([b('gray','7'),b('gray','8'),b('gray','9'),b('amber','+'),b('amber','-','−')])+r([b('gray','4'),b('gray','5'),b('gray','6'),b('amber','*','×'),b('amber','/','÷')])+r([b('gray','1'),b('gray','2'),b('gray','3'),b('gray','0'),b('gray','.'),'<button class="btn danger fit" onclick="expCalcClear()">C</button>'])}
+var _oe=window.openExpense;window.openExpense=function(id){_oe(id);try{var a=$('eAmount'),lab=a.previousElementSibling;
+ lab.insertAdjacentHTML('beforebegin','<label>হিসাব / ক্যালকুলেটর</label><input id="expCalc" placeholder="যেমন: 500+200-50×2" inputmode="decimal" oninput="expCalcShow()"><div id="expCalcRes" class="badge blue" style="margin-top:8px;display:none"></div>'+pad()+'<button class="btn" style="width:100%;margin:8px 0 4px" onclick="expCalcApply()">হিসাব করে খরচের পরিমাণ বসান</button>')}catch(e){}};
+function val(){var v=calcExpr(($('expCalc').value||'').replace(/×/g,'*').replace(/÷/g,'/'));return v}
+window.expCalcShow=function(){var v=val(),r=$('expCalcRes');if(v==null||isNaN(v)){r.style.display='none';return}r.style.display='inline-block';r.textContent='= '+money(v)};
+window.expCalcKey=function(k){var i=$('expCalc');i.value+=k;expCalcShow()};window.expCalcClear=function(){$('expCalc').value='';expCalcShow()};
+window.expCalcApply=function(){var v=val();if(v==null||isNaN(v))return toast('হিসাবটি সঠিক নয়');$('eAmount').value=Math.round(v*100)/100;toast('পরিমাণ বসানো হয়েছে')};
 })();
 
 </script>
